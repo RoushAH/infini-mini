@@ -3,8 +3,8 @@ import { GEN_VERSION, SegKind, type Hole, type Seg, type Zone, type Bumper, type
 
 /**
  * Builds a hole layout on a grid of 1x1 cells: a self-avoiding walk from the tee
- * (bottom) to the cup (top), optionally widened, then dressed with walls,
- * hedges, open (out-of-bounds) edges, bumpers, sand and water.
+ * (bottom) to the cup (top), optionally widened, then fully enclosed by walls
+ * and hedges and dressed with bumpers, sand and water.
  * Par is NOT set here — the solver decides it.
  */
 const MAX_COLS = 5, MAX_ROWS = 12;
@@ -76,7 +76,6 @@ export function generateLayout(seed: number, targetPar = 3): Hole {
 
   // ---- edges ----
   const segs: Seg[] = [];
-  const obRate = rng.chance(0.38) ? rng.range(0.15, 0.5) : 0;
   const hedgeRate = rng.chance(0.4) ? rng.range(0.2, 0.7) : rng.range(0, 0.1);
   const dividerKind = rng.chance(0.35) ? SegKind.Hedge : SegKind.Wall;
   // boundary edges grouped into straight runs: key = orientation|line|side
@@ -104,19 +103,15 @@ export function generateLayout(seed: number, targetPar = 3): Hole {
   // split boundary into contiguous runs, choose a kind per run
   const groups = new Map<string, Edge[]>();
   for (const e of boundary) { if (!groups.has(e.key)) groups.set(e.key, []); groups.get(e.key)!.push(e); }
-  const teeCell = pathCells[0];
   for (const g of groups.values()) {
     g.sort((a, b) => a.order - b.order);
     let run: Edge[] = [];
     const flush = () => {
       if (!run.length) return;
-      const r = rng.next();
-      const nearTee = run.some(e => Math.abs((e.ax + e.bx) / 2 - teeCell.x - 0.5) < 0.9 && Math.abs((e.ay + e.by) / 2 - teeCell.y - 0.5) < 0.9);
-      const kind = (!nearTee && r < obRate) ? null : rng.chance(hedgeRate) ? SegKind.Hedge : SegKind.Wall;
-      if (kind !== null) {
-        const a = run[0], b = run[run.length - 1];
-        segs.push({ ax: a.ax, ay: a.ay, bx: b.bx, by: b.by, k: kind });
-      }
+      // every boundary is closed (no out-of-bounds edges — testers found them too punishing)
+      const kind = rng.chance(hedgeRate) ? SegKind.Hedge : SegKind.Wall;
+      const a = run[0], b = run[run.length - 1];
+      segs.push({ ax: a.ax, ay: a.ay, bx: b.bx, by: b.by, k: kind });
       run = [];
     };
     for (const e of g) {

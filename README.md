@@ -6,7 +6,7 @@ Endless, procedurally generated mini golf. Mobile-first PWA, minimalist 3D (thre
 - Every hole is verified by a solver to be makeable in **≤ 3 shots** by a good player
   (the finishing shot must still drop with small aim/power errors).
 - **Par = fewest shots + 1**: ace-able hole = par 2, two-shot = par 3, three-shot = par 4.
-- Water / out of bounds: +1 stroke, replay from where you hit. Strokes are capped at par + 3.
+- Water: +1 stroke, replay from where you hit. Strokes are capped at par + 3.
 - Stats begin the first time you make par or better, then track forever.
   **Net Score** = total strokes − total par.
 
@@ -18,7 +18,6 @@ Endless, procedurally generated mini golf. Mobile-first PWA, minimalist 3D (thre
 | Bumper | Adds speed on contact |
 | Sand   | Inside the walls, heavy friction |
 | Water  | Penalty stroke |
-| Open edge | Ball rolls off → out of bounds |
 
 ## Develop
 ```sh
