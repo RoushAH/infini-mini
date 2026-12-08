@@ -1,5 +1,5 @@
 import './style.css';
-import { MIN_POWER, type Hole, type Vec } from './course';
+import { GEN_VERSION, MIN_POWER, type Hole, type Vec } from './course';
 import { Ball, Course, DT, type Outcome, type SimEvent } from './physics';
 import { View } from './render';
 import { MiniMap } from './minimap';
@@ -18,7 +18,7 @@ const sfx = new Sfx();
 let stats = store.stats();
 const settings = store.settings();
 sfx.muted = settings.muted;
-let queue: Hole[] = store.queue();
+let queue: Hole[] = store.queue().filter(h => h.v === GEN_VERSION); // drop holes solved under older physics
 let play: Play | null = store.play();
 let course: Course | null = null;
 

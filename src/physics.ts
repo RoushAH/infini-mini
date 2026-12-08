@@ -10,7 +10,7 @@ import {
  */
 export const DT = 1 / 120;
 const DECEL = 0.85, DRAG = 0.32; // fairway rolling resistance
-const SAND_DECEL = 5.5, SAND_DRAG = 2.6;
+const SAND_DECEL = 4.2, SAND_DRAG = 1.9; // crossable, but it costs you
 const WALL_E = 0.95; // walls keep 95% of speed, mirror reflection
 const HEDGE_NORMAL = 0.18, HEDGE_TANGENT = 0.5; // hedges soak up the hit
 const BUMP_ADD = 1.6, BUMP_MAX = VMAX * 1.15; // bumpers add speed

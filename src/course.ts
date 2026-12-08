@@ -31,7 +31,7 @@ export interface Hole {
   sol: Shot[]; // a solution the solver found (debug / future hints)
 }
 
-export const GEN_VERSION = 1;
+export const GEN_VERSION = 2; // bump when physics changes so pre-solved holes are regenerated
 
 export function isFair(h: Hole, x: number, y: number): boolean {
   if (x < 0 || y < 0) return false;
