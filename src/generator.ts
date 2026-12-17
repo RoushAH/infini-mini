@@ -138,7 +138,7 @@ export function generateLayout(seed: number, targetPar = 3): Hole {
   for (const c of cells) {
     if (c === first) continue;
     if (!c.path) {
-      // side pockets: often a full hazard
+      // side pockets: often a full hazard (pocket water is always square; parFor relies on this)
       const r = rng.next();
       if (r < 0.22 * density && c !== cupCell) zones.push({ k: 'water', s: 'r', x: c.x + 0.5, y: c.y + 0.5, r: 0, w: 0.94, h: 0.94 });
       else if (r < 0.42 * density && c !== cupCell) zones.push({ k: 'sand', s: 'c', x: c.x + 0.5, y: c.y + 0.5, r: rng.range(0.25, 0.42), w: 0, h: 0 });
@@ -158,7 +158,7 @@ export function generateLayout(seed: number, targetPar = 3): Hole {
         else zones.push({ k: 'sand', s: 'r', x, y, r: 0, w: sr * 2, h: sr * 1.4 });
       } else if (r < 0.29) {
         const wr = rng.range(0.15, 0.27);
-        // keep water off-centre so there's a way around
+        // keep water off-centre so there's a way around (path water is always round; parFor relies on this)
         const ox = c.x + (rng.chance(0.5) ? 0.3 : 0.7), oy = c.y + rng.range(0.3, 0.7);
         if (!busy(ox, oy, wr)) zones.push({ k: 'water', s: 'c', x: ox, y: oy, r: wr, w: 0, h: 0 });
       } else if (r < 0.36 && c !== lastC) {

@@ -5,7 +5,9 @@ Endless, procedurally generated mini golf. Mobile-first PWA, minimalist 3D (thre
 ## Rules
 - Every hole is verified by a solver to be makeable in **≤ 3 shots** by a good player
   (the finishing shot must still drop with small aim/power errors).
-- **Par = fewest shots + 1**: ace-able hole = par 2, two-shot = par 3, three-shot = par 4.
+- **Par** starts at fewest shots + 1, eased for humans: ace-able and two-shot
+  holes are par 3; three-shot holes are par 4, or par 5 if there's water on the
+  playing line (side-pocket water doesn't count).
 - Water: +1 stroke, replay from where you hit. Strokes are capped at par + 3.
 - Stats begin the first time you make par or better, then track forever.
   **Net Score** = total strokes − total par.

@@ -23,7 +23,9 @@ export function renderStats(root: HTMLElement, s: Stats) {
   const maxCount = Math.max(1, ...ROWS.map(([k]) => s.dist[k] ?? 0));
   const since = s.activatedAt ? new Date(s.activatedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
   const tile = (label: string, value: string) => `<div class="tile"><div class="tile-v">${value}</div><div class="tile-l">${label}</div></div>`;
-  const byPar = [2, 3, 4].map(p => {
+  // Current pars are 3–5; keep showing any legacy par-2 history.
+  const pars = [...new Set([3, 4, 5, ...Object.keys(s.byPar).map(Number)])].sort((a, b) => a - b);
+  const byPar = pars.map(p => {
     const b = s.byPar[p];
     return `<div class="bp"><span class="bp-p">Par ${p}</span><span class="bp-v">${b ? (b.s / b.n).toFixed(2) : '&mdash;'}</span><span class="bp-n">${b ? b.n : 0} played</span></div>`;
   }).join('');

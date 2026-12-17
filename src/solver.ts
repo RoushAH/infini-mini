@@ -166,6 +166,19 @@ export function generateHole(seed: number, log?: (s: string) => void): Hole {
     const st: SolveStats = { sims: 0, ms: 0 };
     const r = solve(h, st);
     log?.(`attempt ${attempt} seed ${s}: ${r ? `best ${r.best}` : 'fail'} (${st.sims} sims, ${st.ms.toFixed(0)} ms)`);
-    if (r && (r.best + 1 === target || attempt >= 30)) { h.best = r.best; h.par = r.best + 1; h.sol = r.sol; h.seed = s; return h; }
+    if (r && (r.best + 1 === target || attempt >= 30)) { h.best = r.best; h.par = parFor(h, r.best); h.sol = r.sol; h.seed = s; return h; }
   }
+}
+
+/**
+ * Par from the solver's best. Base is best + 1, then eased for humans:
+ * an ace-able hole is par 3 (never par 2), and a three-shot hole with water
+ * on the playing line is par 5. Only round water sits on path cells — square
+ * water is always a side pocket — so that's how "on the line" is detected.
+ */
+export function parFor(h: Hole, best: number): number {
+  const base = best + 1;
+  if (base <= 2) return 3;
+  if (base === 4 && h.zones.some(z => z.k === 'water' && z.s === 'c')) return 5;
+  return base;
 }
